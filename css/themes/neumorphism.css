@@ -1,0 +1,90 @@
+/* ========================================
+   Theme: Neumorphism Soft UI
+   Best for: Aesthetic, Calm interfaces
+   ======================================== */
+
+[data-theme="neumorphism"] {
+  /* Background Colors */
+  --bg-deep: #E0E5EC;
+  --bg-base: #E0E5EC;
+  --bg-elevated: #E0E5EC;
+  --bg-surface: #E0E5EC;
+  --bg-surface-hover: #D1D9E6;
+  --bg-glass: #E0E5EC;
+
+  /* Foreground Colors */
+  --fg-primary: #2D3748;
+  --fg-secondary: #4A5568;
+  --fg-muted: #718096;
+
+  /* Accent Colors */
+  --accent-primary: #6C63FF;
+  --accent-secondary: #8B5CF6;
+  --accent-glow: rgba(108, 99, 255, 0.2);
+
+  /* Status Colors */
+  --success: #10B981;
+  --success-glow: rgba(16, 185, 129, 0.2);
+  --warning: #F59E0B;
+  --danger: #EF4444;
+  --danger-glow: rgba(239, 68, 68, 0.2);
+
+  /* Borders */
+  --border-subtle: transparent;
+  --border-default: transparent;
+
+  /* Component Styles */
+  --card-bg: #E0E5EC;
+  --card-border: transparent;
+  --card-shadow:
+    -8px -8px 20px rgba(255, 255, 255, 0.9),
+    8px 8px 20px rgba(163, 177, 198, 0.6);
+  --card-shadow-hover:
+    -6px -6px 16px rgba(255, 255, 255, 0.9),
+    6px 6px 16px rgba(163, 177, 198, 0.5);
+  --card-radius: var(--radius-2xl);
+  --card-blur: 0;
+
+  --nav-bg: #E0E5EC;
+  --nav-blur: 0;
+
+  --switch-on: var(--accent-primary);
+  --switch-off: #B8C0CC;
+  --switch-glow: none;
+
+  /* Neumorphic shadows */
+  --shadow-convex:
+    -6px -6px 16px rgba(255, 255, 255, 0.8),
+    6px 6px 16px rgba(163, 177, 198, 0.5);
+  --shadow-concave:
+    inset -4px -4px 10px rgba(255, 255, 255, 0.7),
+    inset 4px 4px 10px rgba(163, 177, 198, 0.4);
+  --shadow-pressed:
+    inset -2px -2px 6px rgba(255, 255, 255, 0.6),
+    inset 2px 2px 6px rgba(163, 177, 198, 0.4);
+
+  --blob-1: transparent;
+  --blob-2: transparent;
+}
+
+[data-theme="neumorphism"] body {
+  background: var(--bg-base);
+}
+
+[data-theme="neumorphism"] body::before,
+[data-theme="neumorphism"] body::after {
+  display: none;
+}
+
+[data-theme="neumorphism"] .card {
+  background: var(--card-bg);
+  box-shadow: var(--shadow-convex);
+}
+
+[data-theme="neumorphism"] .card:active {
+  box-shadow: var(--shadow-pressed);
+}
+
+[data-theme="neumorphism"] .switch.on {
+  box-shadow: var(--shadow-convex);
+}

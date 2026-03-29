@@ -1,0 +1,135 @@
+/* ========================================
+   Theme: Material You (MD3)
+   Best for: Android ecosystem, productivity
+   ======================================== */
+
+[data-theme="material"] {
+  /* Background Colors */
+  --bg-deep: #FFFBFE;
+  --bg-base: #FFFBFE;
+  --bg-elevated: #FFFFFF;
+  --bg-surface: #F3EDF7;
+  --bg-surface-hover: #E8DEF8;
+  --bg-glass: rgba(255, 251, 254, 0.9);
+
+  /* Foreground Colors */
+  --fg-primary: #1C1B1F;
+  --fg-secondary: #49454F;
+  --fg-muted: #79747E;
+
+  /* Accent Colors */
+  --accent-primary: #6750A4;
+  --accent-secondary: #7D5260;
+  --accent-glow: rgba(103, 80, 164, 0.15);
+
+  /* Status Colors */
+  --success: #386A20;
+  --success-glow: rgba(56, 106, 32, 0.15);
+  --warning: #7D5700;
+  --danger: #B3261E;
+  --danger-glow: rgba(179, 38, 30, 0.15);
+
+  /* Borders */
+  --border-subtle: #CAC4D0;
+  --border-default: #79747E;
+
+  /* Component Styles */
+  --card-bg: #FFFFFF;
+  --card-border: transparent;
+  --card-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  --card-shadow-hover: 0 4px 8px rgba(0, 0, 0, 0.1);
+  --card-radius: 28px;
+  --card-blur: 0;
+
+  --nav-bg: rgba(255, 251, 254, 0.9);
+  --nav-blur: 20px;
+
+  --switch-on: var(--accent-primary);
+  --switch-off: #E7E0EC;
+  --switch-glow: none;
+
+  --blob-1: transparent;
+  --blob-2: transparent;
+}
+
+[data-theme="material"] body {
+  background: var(--bg-base);
+}
+
+[data-theme="material"] body::before,
+[data-theme="material"] body::after {
+  display: none;
+}
+
+/* Pill-shaped buttons */
+[data-theme="material"] .btn {
+  border-radius: 999px;
+  border: none;
+}
+
+[data-theme="material"] .btn-primary {
+  background: var(--accent-primary);
+  color: white;
+}
+
+/* Rounded cards */
+[data-theme="material"] .card {
+  border: none;
+}
+
+/* State layer effect */
+[data-theme="material"] .btn:active,
+[data-theme="material"] .card:active {
+  position: relative;
+}
+
+[data-theme="material"] .btn:active::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.1);
+  border-radius: inherit;
+}
+
+/* Sidebar pill items */
+[data-theme="material"] .sidebar-item {
+  border-radius: 999px;
+}
+
+[data-theme="material"] .sidebar-item.active::before {
+  display: none;
+}
+
+[data-theme="material"] .sidebar-item.active {
+  background: var(--accent-glow);
+}
+
+/* Bottom nav with pills */
+[data-theme="material"] .nav-item.active {
+  background: var(--accent-glow);
+  border-radius: 999px;
+}
+
+[data-theme="material"] .tabs .tab {
+  border-radius: 999px;
+  border: none;
+}
+
+[data-theme="material"] .tabs .tab.active {
+  background: var(--accent-primary);
+}
+
+/* Switch */
+[data-theme="material"] .switch {
+  width: 52px;
+  height: 32px;
+}
+
+[data-theme="material"] .switch-knob {
+  width: 24px;
+  height: 24px;
+}
+
+[data-theme="material"] .switch.on .switch-knob {
+  transform: translateX(20px);
+}

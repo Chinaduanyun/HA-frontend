@@ -1,0 +1,115 @@
+[
+  {
+    "id": "brutalism",
+    "name": "粗野主义",
+    "icon": "⬛",
+    "description": "粗犷边框风格",
+    "file": "css/themes/brutalism.css",
+    "previewBg": "#FFFDF5",
+    "previewBorder": "2px solid #000",
+    "previewShadow": "2px 2px 0 #000"
+  },
+  {
+    "id": "dark-cinema",
+    "name": "深色影院",
+    "icon": "🎬",
+    "description": "现代暗色调",
+    "file": "css/themes/dark-cinema.css",
+    "previewBg": "linear-gradient(135deg, #0a0a0c, #020203)",
+    "previewBorder": "1px solid rgba(255, 255, 255, 0.1)",
+    "previewBlob": "#5E6AD2"
+  },
+  {
+    "id": "neumorphism",
+    "name": "新拟态",
+    "icon": "🌊",
+    "description": "柔和凸起阴影",
+    "file": "css/themes/neumorphism.css",
+    "previewBg": "#E0E5EC",
+    "previewShadow": "-3px -3px 8px rgba(255, 255, 255, 0.8), 3px 3px 8px rgba(163, 177, 198, 0.6)"
+  },
+  {
+    "id": "retrowave",
+    "name": "复古浪潮",
+    "icon": "🌈",
+    "description": "80年代霓虹风格",
+    "file": "css/themes/retrowave.css",
+    "previewBg": "linear-gradient(135deg, #1A1A2E, #0F0F23)",
+    "previewBorder": "1px solid #FF00FF",
+    "previewBlob": "#FF00FF"
+  },
+  {
+    "id": "bento",
+    "name": "Bento Grid",
+    "icon": "📱",
+    "description": "Apple风格模块卡片",
+    "file": "css/themes/bento.css",
+    "previewBg": "#F5F5F7",
+    "previewBorder": "1px solid rgba(0,0,0,0.04)",
+    "previewShadow": "0 2px 8px rgba(0,0,0,0.04)"
+  },
+  {
+    "id": "eink",
+    "name": "E-Ink",
+    "icon": "📖",
+    "description": "纸质高对比极简",
+    "file": "css/themes/eink.css",
+    "previewBg": "#FDFBF7",
+    "previewBorder": "1px solid #E0E0DC"
+  },
+  {
+    "id": "swiss",
+    "name": "Swiss",
+    "icon": "📐",
+    "description": "网格系统高对比",
+    "file": "css/themes/swiss.css",
+    "previewBg": "#FFFFFF",
+    "previewBorder": "1px solid #000"
+  },
+  {
+    "id": "spatial",
+    "name": "Spatial UI",
+    "icon": "🥽",
+    "description": "VisionOS玻璃深度",
+    "file": "css/themes/spatial.css",
+    "previewBg": "linear-gradient(135deg, #0A0A0F, #000000)",
+    "previewBorder": "1px solid rgba(255,255,255,0.1)"
+  },
+  {
+    "id": "cyberpunk",
+    "name": "Cyberpunk",
+    "icon": "🤖",
+    "description": "霓虹HUD科技感",
+    "file": "css/themes/cyberpunk.css",
+    "previewBg": "#0A0A0F",
+    "previewBorder": "1px solid #00FF88"
+  },
+  {
+    "id": "material",
+    "name": "Material You",
+    "icon": "🎯",
+    "description": "Google MD3圆润",
+    "file": "css/themes/material.css",
+    "previewBg": "#FFFBFE",
+    "previewBorder": "1px solid #CAC4D0"
+  },
+  {
+    "id": "memphis",
+    "name": "Memphis",
+    "icon": "🎨",
+    "description": "80s几何图形趣味",
+    "file": "css/themes/memphis.css",
+    "previewBg": "#FFFBF0",
+    "previewBorder": "3px solid #2D2D2D",
+    "previewShadow": "3px 3px 0 #2D2D2D"
+  },
+  {
+    "id": "sketch",
+    "name": "Sketch",
+    "icon": "✏️",
+    "description": "手绘涂鸦纸质感",
+    "file": "css/themes/sketch.css",
+    "previewBg": "#FDFBF7",
+    "previewBorder": "2px dashed #2D2D2D"
+  }
+]

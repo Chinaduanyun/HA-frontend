@@ -1,0 +1,185 @@
+/* ========================================
+   Theme System
+   Base theme + Selector Component
+   Default: Brutalism
+   ======================================== */
+
+/* ========================================
+   Default Theme Variables (Brutalism)
+   ======================================== */
+
+:root {
+  /* Background Colors */
+  --bg-deep: #FFFDF5;
+  --bg-base: #FFFDF5;
+  --bg-elevated: #FFFFFF;
+  --bg-surface: #FFFFFF;
+  --bg-surface-hover: #F5F3EE;
+  --bg-glass: #FFFFFF;
+
+  /* Foreground Colors */
+  --fg-primary: #000000;
+  --fg-secondary: #1A1A1A;
+  --fg-muted: #4A4A4A;
+
+  /* Accent Colors */
+  --accent-primary: #FF6B6B;
+  --accent-secondary: #FFD93D;
+  --accent-glow: none;
+
+  /* Status Colors */
+  --success: #22C55E;
+  --success-glow: none;
+  --warning: #FFD93D;
+  --danger: #FF0000;
+  --danger-glow: none;
+
+  /* Borders */
+  --border-subtle: #000000;
+  --border-default: #000000;
+
+  /* Component Styles */
+  --card-bg: #FFFFFF;
+  --card-border: #000000;
+  --card-shadow: 4px 4px 0 #000000;
+  --card-shadow-hover: 6px 6px 0 #000000;
+  --card-radius: 0;
+  --card-blur: 0;
+
+  --nav-bg: #FFFDF5;
+  --nav-blur: 0;
+
+  --switch-on: var(--accent-secondary);
+  --switch-off: #000000;
+  --switch-glow: none;
+
+  --blob-1: transparent;
+  --blob-2: transparent;
+}
+
+body {
+  background: var(--bg-base);
+}
+
+body::before,
+body::after {
+  display: none;
+}
+
+/* ========================================
+   Theme Selector Component
+   ======================================== */
+
+.theme-selector {
+  position: relative;
+}
+
+.theme-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-default);
+  background: var(--bg-surface);
+  color: var(--fg-primary);
+  font-size: 1.25rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--duration-fast) var(--ease-out);
+  backdrop-filter: blur(var(--card-blur));
+}
+
+.theme-btn:hover {
+  background: var(--bg-surface-hover);
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 15px var(--accent-glow);
+}
+
+.theme-dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  background: var(--bg-glass);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+  padding: var(--space-2);
+  min-width: 220px;
+  max-height: 60vh;
+  overflow-y: auto;
+  box-shadow: var(--shadow-lg);
+  backdrop-filter: blur(20px);
+  z-index: var(--z-modal);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-8px) scale(0.95);
+  transition: all var(--duration-fast) var(--ease-out);
+}
+
+.theme-dropdown.open {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
+}
+
+.theme-option {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: background var(--duration-fast);
+}
+
+.theme-option:hover {
+  background: var(--bg-surface-hover);
+}
+
+.theme-option.active {
+  background: var(--accent-primary);
+}
+
+.theme-option.active .theme-name {
+  color: white;
+}
+
+.theme-option.active .theme-desc {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.theme-preview {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-md);
+  flex-shrink: 0;
+  position: relative;
+  overflow: hidden;
+  background: var(--preview-bg);
+  border: var(--preview-border);
+  box-shadow: var(--preview-shadow);
+}
+
+.theme-preview::before,
+.theme-preview::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+}
+
+.theme-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.theme-name {
+  font-weight: 500;
+  font-size: 0.875rem;
+  color: var(--fg-primary);
+}
+
+.theme-desc {
+  font-size: 0.75rem;
+  color: var(--fg-muted);
+  margin-top: 2px;
+}

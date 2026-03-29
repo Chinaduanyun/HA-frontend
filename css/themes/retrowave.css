@@ -1,0 +1,83 @@
+/* ========================================
+   Theme: Retro Wave
+   Best for: Gaming, Entertainment, Futuristic
+   ======================================== */
+
+[data-theme="retrowave"] {
+  /* Background Colors */
+  --bg-deep: #0F0F23;
+  --bg-base: #1A1A2E;
+  --bg-elevated: #1E1E3F;
+  --bg-surface: rgba(30, 30, 60, 0.8);
+  --bg-surface-hover: rgba(40, 40, 70, 0.9);
+  --bg-glass: rgba(26, 26, 46, 0.95);
+
+  /* Foreground Colors */
+  --fg-primary: #FF71CE;
+  --fg-secondary: #01CDFE;
+  --fg-muted: #B967FF;
+
+  /* Accent Colors */
+  --accent-primary: #FF00FF;
+  --accent-secondary: #00FFFF;
+  --accent-glow: rgba(255, 0, 255, 0.4);
+
+  /* Status Colors */
+  --success: #05FFA1;
+  --success-glow: rgba(5, 255, 161, 0.4);
+  --warning: #FFFB96;
+  --danger: #FF006E;
+  --danger-glow: rgba(255, 0, 110, 0.4);
+
+  /* Borders */
+  --border-subtle: rgba(255, 0, 255, 0.3);
+  --border-default: rgba(255, 0, 255, 0.5);
+
+  /* Component Styles */
+  --card-bg: var(--bg-surface);
+  --card-border: var(--border-subtle);
+  --card-shadow:
+    0 0 20px rgba(255, 0, 255, 0.2),
+    inset 0 0 20px rgba(255, 0, 255, 0.05);
+  --card-shadow-hover:
+    0 0 30px rgba(255, 0, 255, 0.3),
+    inset 0 0 30px rgba(255, 0, 255, 0.08);
+  --card-radius: var(--radius-md);
+  --card-blur: 0;
+
+  --nav-bg: rgba(15, 15, 35, 0.95);
+  --nav-blur: 10px;
+
+  --switch-on: var(--success);
+  --switch-off: #4C1D95;
+  --switch-glow: var(--success-glow);
+
+  --blob-1: #FF00FF;
+  --blob-2: #00FFFF;
+}
+
+[data-theme="retrowave"] body {
+  background: linear-gradient(180deg, var(--bg-base) 0%, var(--bg-deep) 100%);
+}
+
+[data-theme="retrowave"] body::before {
+  background: var(--blob-1);
+  opacity: 0.2;
+}
+
+[data-theme="retrowave"] body::after {
+  background: var(--blob-2);
+  opacity: 0.15;
+}
+
+[data-theme="retrowave"] .card {
+  border: 1px solid var(--border-subtle);
+}
+
+[data-theme="retrowave"] .switch.on {
+  box-shadow: 0 0 15px var(--switch-glow);
+}
+
+[data-theme="retrowave"] .btn-primary {
+  box-shadow: 0 0 15px var(--accent-glow);
+}

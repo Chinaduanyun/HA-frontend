@@ -1,0 +1,163 @@
+/* ========================================
+   Theme: Sketch Hand-Drawn
+   Best for: Prototypes, creative tools
+   ======================================== */
+
+[data-theme="sketch"] {
+  /* Background Colors */
+  --bg-deep: #FDFBF7;
+  --bg-base: #FDFBF7;
+  --bg-elevated: #FFFFFF;
+  --bg-surface: #FFF9C4;
+  --bg-surface-hover: #FFF59D;
+  --bg-glass: rgba(253, 251, 247, 0.9);
+
+  /* Foreground Colors */
+  --fg-primary: #2D2D2D;
+  --fg-secondary: #4A4A4A;
+  --fg-muted: #6A6A6A;
+
+  /* Accent Colors */
+  --accent-primary: #FF4D4D;
+  --accent-secondary: #2D5DA1;
+  --accent-glow: none;
+
+  /* Status Colors */
+  --success: #4CAF50;
+  --success-glow: none;
+  --warning: #FF9800;
+  --danger: #F44336;
+  --danger-glow: none;
+
+  /* Borders */
+  --border-subtle: #2D2D2D;
+  --border-default: #2D2D2D;
+
+  /* Component Styles */
+  --card-bg: #FFFFFF;
+  --card-border: #2D2D2D;
+  --card-shadow: 4px 4px 0 #2D2D2D;
+  --card-shadow-hover: 6px 6px 0 #2D2D2D;
+  --card-radius: 12px;
+  --card-blur: 0;
+
+  --nav-bg: #FDFBF7;
+  --nav-blur: 0;
+
+  --switch-on: var(--accent-primary);
+  --switch-off: #CCCCCC;
+  --switch-glow: none;
+
+  --blob-1: transparent;
+  --blob-2: transparent;
+}
+
+[data-theme="sketch"] body {
+  background: var(--bg-base);
+  /* Paper texture */
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.05'/%3E%3C/svg%3E");
+}
+
+[data-theme="sketch"] body::before,
+[data-theme="sketch"] body::after {
+  display: none;
+}
+
+/* Wobbly hand-drawn borders */
+[data-theme="sketch"] .card {
+  border: 2px dashed #2D2D2D;
+  border-radius: 12px 20px 15px 18px;
+  transform: rotate(-0.5deg);
+  position: relative;
+}
+
+[data-theme="sketch"] .card::before {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border: 1px solid transparent;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+[data-theme="sketch"] .card:nth-child(even) {
+  transform: rotate(0.5deg);
+  border-radius: 18px 15px 20px 12px;
+}
+
+[data-theme="sketch"] .card:hover {
+  transform: rotate(0deg) scale(1.02);
+}
+
+[data-theme="sketch"] .card:active {
+  transform: translate(2px, 2px) rotate(0.5deg);
+  box-shadow: 2px 2px 0 #2D2D2D;
+}
+
+[data-theme="sketch"] .btn {
+  border: 2px solid #2D2D2D;
+  border-radius: 8px 12px 10px 14px;
+  box-shadow: 3px 3px 0 #2D2D2D;
+  background: #FFFFFF;
+}
+
+[data-theme="sketch"] .btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 #2D2D2D;
+}
+
+[data-theme="sketch"] .btn-primary {
+  background: #FFF9C4;
+  color: #2D2D2D;
+  border-color: #2D2D2D;
+}
+
+[data-theme="sketch"] .sidebar {
+  background: #FDFBF7;
+  border-right: 2px dashed #2D2D2D;
+}
+
+[data-theme="sketch"] .bottom-nav {
+  background: #FDFBF7;
+  border-top: 2px dashed #2D2D2D;
+}
+
+[data-theme="sketch"] .top-nav {
+  background: #FDFBF7;
+  border-bottom: 2px dashed #2D2D2D;
+}
+
+[data-theme="sketch"] .sidebar-item {
+  border-radius: 8px 12px 10px 14px;
+}
+
+[data-theme="sketch"] .sidebar-item.active {
+  background: #FFF9C4;
+  border: 2px solid #2D2D2D;
+}
+
+[data-theme="sketch"] .sidebar-item.active::before {
+  display: none;
+}
+
+[data-theme="sketch"] .nav-item.active {
+  background: #FFF9C4;
+}
+
+[data-theme="sketch"] .tabs .tab {
+  border-radius: 8px 12px 10px 14px;
+  border: 2px solid #2D2D2D;
+}
+
+[data-theme="sketch"] .tabs .tab.active {
+  background: #FFF9C4;
+  color: #2D2D2D;
+}
+
+/* Post-it note style */
+[data-theme="sketch"] .quick-action {
+  background: #FFF9C4;
+  border: 2px solid #2D2D2D;
+  border-radius: 2px;
+  box-shadow: 3px 3px 0 #2D2D2D;
+}

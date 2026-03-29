@@ -1,0 +1,75 @@
+/* ========================================
+   Theme: Bento Grid
+   Best for: Dashboard, Apple-style interface
+   ======================================== */
+
+[data-theme="bento"] {
+  /* Background Colors */
+  --bg-deep: #F5F5F7;
+  --bg-base: #F5F5F7;
+  --bg-elevated: #FFFFFF;
+  --bg-surface: #FFFFFF;
+  --bg-surface-hover: #F0F0F2;
+  --bg-glass: rgba(255, 255, 255, 0.8);
+
+  /* Foreground Colors */
+  --fg-primary: #1D1D1F;
+  --fg-secondary: #6E6E73;
+  --fg-muted: #86868B;
+
+  /* Accent Colors */
+  --accent-primary: #0071E3;
+  --accent-secondary: #2997FF;
+  --accent-glow: rgba(0, 113, 227, 0.15);
+
+  /* Status Colors */
+  --success: #34C759;
+  --success-glow: rgba(52, 199, 89, 0.15);
+  --warning: #FF9F0A;
+  --danger: #FF3B30;
+  --danger-glow: rgba(255, 59, 48, 0.15);
+
+  /* Borders */
+  --border-subtle: rgba(0, 0, 0, 0.04);
+  --border-default: rgba(0, 0, 0, 0.08);
+
+  /* Component Styles */
+  --card-bg: #FFFFFF;
+  --card-border: transparent;
+  --card-shadow: 0 2px 8px rgba(0, 0, 0, 0.04), 0 8px 24px rgba(0, 0, 0, 0.06);
+  --card-shadow-hover: 0 4px 12px rgba(0, 0, 0, 0.06), 0 12px 32px rgba(0, 0, 0, 0.08);
+  --card-radius: 20px;
+  --card-blur: 0;
+
+  --nav-bg: rgba(245, 245, 247, 0.8);
+  --nav-blur: 20px;
+
+  --switch-on: var(--accent-primary);
+  --switch-off: #D1D1D6;
+  --switch-glow: var(--accent-glow);
+
+  --blob-1: transparent;
+  --blob-2: transparent;
+}
+
+[data-theme="bento"] body {
+  background: var(--bg-base);
+}
+
+[data-theme="bento"] body::before,
+[data-theme="bento"] body::after {
+  display: none;
+}
+
+[data-theme="bento"] .card:hover {
+  transform: scale(1.02);
+  transition: transform 200ms ease-out;
+}
+
+[data-theme="bento"] .sidebar {
+  background: rgba(255, 255, 255, 0.9);
+}
+
+[data-theme="bento"] .bottom-nav {
+  background: rgba(255, 255, 255, 0.9);
+}

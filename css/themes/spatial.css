@@ -1,0 +1,102 @@
+/* ========================================
+   Theme: Spatial UI (VisionOS)
+   Best for: Immersive, futuristic interfaces
+   ======================================== */
+
+[data-theme="spatial"] {
+  /* Background Colors */
+  --bg-deep: #000000;
+  --bg-base: #0A0A0F;
+  --bg-elevated: #12121A;
+  --bg-surface: rgba(255, 255, 255, 0.08);
+  --bg-surface-hover: rgba(255, 255, 255, 0.12);
+  --bg-glass: rgba(255, 255, 255, 0.15);
+
+  /* Foreground Colors */
+  --fg-primary: #FFFFFF;
+  --fg-secondary: rgba(255, 255, 255, 0.7);
+  --fg-muted: rgba(255, 255, 255, 0.5);
+
+  /* Accent Colors */
+  --accent-primary: #0A84FF;
+  --accent-secondary: #5AC8FA;
+  --accent-glow: rgba(10, 132, 255, 0.4);
+
+  /* Status Colors */
+  --success: #30D158;
+  --success-glow: rgba(48, 209, 88, 0.3);
+  --warning: #FFD60A;
+  --danger: #FF453A;
+  --danger-glow: rgba(255, 69, 58, 0.3);
+
+  /* Borders */
+  --border-subtle: rgba(255, 255, 255, 0.1);
+  --border-default: rgba(255, 255, 255, 0.2);
+
+  /* Component Styles */
+  --card-bg: rgba(255, 255, 255, 0.08);
+  --card-border: rgba(255, 255, 255, 0.1);
+  --card-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  --card-shadow-hover: 0 12px 48px rgba(0, 0, 0, 0.4), 0 0 40px var(--accent-glow);
+  --card-radius: 24px;
+  --card-blur: 40px;
+
+  --nav-bg: rgba(10, 10, 15, 0.8);
+  --nav-blur: 40px;
+
+  --switch-on: var(--accent-primary);
+  --switch-off: rgba(255, 255, 255, 0.2);
+  --switch-glow: var(--accent-glow);
+
+  --blob-1: #0A84FF;
+  --blob-2: #5AC8FA;
+}
+
+[data-theme="spatial"] body {
+  background: linear-gradient(180deg, var(--bg-base) 0%, var(--bg-deep) 100%);
+}
+
+[data-theme="spatial"] body::before {
+  background: var(--blob-1);
+  opacity: 0.15;
+  filter: blur(100px);
+}
+
+[data-theme="spatial"] body::after {
+  background: var(--blob-2);
+  opacity: 0.1;
+  filter: blur(120px);
+}
+
+[data-theme="spatial"] .card {
+  backdrop-filter: blur(40px) saturate(180%);
+  -webkit-backdrop-filter: blur(40px) saturate(180%);
+}
+
+[data-theme="spatial"] .card:hover {
+  transform: scale(1.02);
+  box-shadow: var(--card-shadow-hover);
+}
+
+[data-theme="spatial"] .sidebar {
+  background: rgba(10, 10, 15, 0.7);
+  backdrop-filter: blur(40px);
+}
+
+[data-theme="spatial"] .bottom-nav {
+  background: rgba(10, 10, 15, 0.7);
+  backdrop-filter: blur(40px);
+}
+
+[data-theme="spatial"] .top-nav {
+  background: rgba(10, 10, 15, 0.7);
+  backdrop-filter: blur(40px);
+}
+
+[data-theme="spatial"] .switch.on {
+  box-shadow: 0 0 20px var(--switch-glow);
+}
+
+[data-theme="spatial"] .btn-primary {
+  box-shadow: 0 0 20px var(--accent-glow);
+}

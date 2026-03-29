@@ -1,0 +1,149 @@
+/* ========================================
+   Theme: Memphis Design
+   Best for: Creative, playful brands
+   ======================================== */
+
+[data-theme="memphis"] {
+  /* Background Colors */
+  --bg-deep: #FFFBF0;
+  --bg-base: #FFFBF0;
+  --bg-elevated: #FFFFFF;
+  --bg-surface: #FFFFFF;
+  --bg-surface-hover: #FFF5E6;
+  --bg-glass: rgba(255, 251, 240, 0.9);
+
+  /* Foreground Colors */
+  --fg-primary: #2D2D2D;
+  --fg-secondary: #4A4A4A;
+  --fg-muted: #6A6A6A;
+
+  /* Accent Colors */
+  --accent-primary: #FF71CE;
+  --accent-secondary: #01CDFE;
+  --accent-glow: rgba(255, 113, 206, 0.2);
+
+  /* Status Colors */
+  --success: #05FFA1;
+  --success-glow: rgba(5, 255, 161, 0.2);
+  --warning: #FFCE5C;
+  --danger: #FF6B6B;
+  --danger-glow: rgba(255, 107, 107, 0.2);
+
+  /* Borders */
+  --border-subtle: #2D2D2D;
+  --border-default: #2D2D2D;
+
+  /* Component Styles */
+  --card-bg: #FFFFFF;
+  --card-border: #2D2D2D;
+  --card-shadow: 4px 4px 0 #2D2D2D;
+  --card-shadow-hover: 6px 6px 0 #2D2D2D;
+  --card-radius: 0;
+  --card-blur: 0;
+
+  --nav-bg: #FFFBF0;
+  --nav-blur: 0;
+
+  --switch-on: var(--accent-primary);
+  --switch-off: #86CCCA;
+  --switch-glow: none;
+
+  --blob-1: transparent;
+  --blob-2: transparent;
+}
+
+[data-theme="memphis"] body {
+  background: var(--bg-base);
+  /* Pattern background */
+  background-image:
+    radial-gradient(circle at 10% 20%, #FF71CE 1px, transparent 1px),
+    radial-gradient(circle at 90% 80%, #01CDFE 1px, transparent 1px),
+    radial-gradient(circle at 50% 50%, #FFCE5C 1px, transparent 1px);
+  background-size: 60px 60px, 80px 80px, 100px 100px;
+  background-position: 0 0, 40px 40px, 20px 60px;
+}
+
+[data-theme="memphis"] body::before,
+[data-theme="memphis"] body::after {
+  display: none;
+}
+
+[data-theme="memphis"] .card {
+  border: 3px solid #2D2D2D;
+  transform: rotate(-0.5deg);
+  transition: transform 150ms ease-out;
+}
+
+[data-theme="memphis"] .card:nth-child(even) {
+  transform: rotate(0.5deg);
+}
+
+[data-theme="memphis"] .card:hover {
+  transform: rotate(0deg) scale(1.02);
+}
+
+[data-theme="memphis"] .card:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 #2D2D2D;
+}
+
+[data-theme="memphis"] .btn {
+  border: 3px solid #2D2D2D;
+  border-radius: 0;
+  box-shadow: 3px 3px 0 #2D2D2D;
+}
+
+[data-theme="memphis"] .btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 #2D2D2D;
+}
+
+[data-theme="memphis"] .btn-primary {
+  background: var(--accent-primary);
+  border-color: #2D2D2D;
+  color: #2D2D2D;
+}
+
+[data-theme="memphis"] .sidebar {
+  background: #FFFBF0;
+  border-right: 3px solid #2D2D2D;
+}
+
+[data-theme="memphis"] .bottom-nav {
+  background: #FFFBF0;
+  border-top: 3px solid #2D2D2D;
+}
+
+[data-theme="memphis"] .top-nav {
+  background: #FFFBF0;
+  border-bottom: 3px solid #2D2D2D;
+}
+
+[data-theme="memphis"] .sidebar-item {
+  border-radius: 0;
+  border: 2px solid transparent;
+}
+
+[data-theme="memphis"] .sidebar-item.active {
+  border: 2px solid #2D2D2D;
+  background: var(--accent-primary);
+}
+
+[data-theme="memphis"] .sidebar-item.active::before {
+  display: none;
+}
+
+[data-theme="memphis"] .nav-item.active {
+  background: var(--accent-secondary);
+  border-radius: 0;
+}
+
+[data-theme="memphis"] .tabs .tab {
+  border-radius: 0;
+  border: 2px solid #2D2D2D;
+}
+
+[data-theme="memphis"] .tabs .tab.active {
+  background: var(--accent-primary);
+  color: #2D2D2D;
+}

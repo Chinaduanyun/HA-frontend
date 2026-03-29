@@ -1,0 +1,105 @@
+/* ========================================
+   Theme: Brutalism
+   Best for: Bold, High-contrast interfaces
+   ======================================== */
+
+[data-theme="brutalism"] {
+  /* Background Colors */
+  --bg-deep: #FFFDF5;
+  --bg-base: #FFFDF5;
+  --bg-elevated: #FFFFFF;
+  --bg-surface: #FFFFFF;
+  --bg-surface-hover: #F5F3EE;
+  --bg-glass: #FFFFFF;
+
+  /* Foreground Colors */
+  --fg-primary: #000000;
+  --fg-secondary: #1A1A1A;
+  --fg-muted: #4A4A4A;
+
+  /* Accent Colors */
+  --accent-primary: #FF6B6B;
+  --accent-secondary: #FFD93D;
+  --accent-glow: none;
+
+  /* Status Colors */
+  --success: #22C55E;
+  --success-glow: none;
+  --warning: #FFD93D;
+  --danger: #FF0000;
+  --danger-glow: none;
+
+  /* Borders */
+  --border-subtle: #000000;
+  --border-default: #000000;
+
+  /* Component Styles */
+  --card-bg: #FFFFFF;
+  --card-border: #000000;
+  --card-shadow: 4px 4px 0 #000000;
+  --card-shadow-hover: 6px 6px 0 #000000;
+  --card-radius: 0;
+  --card-blur: 0;
+
+  --nav-bg: #FFFDF5;
+  --nav-blur: 0;
+
+  --switch-on: var(--accent-secondary);
+  --switch-off: #000000;
+  --switch-glow: none;
+
+  --blob-1: transparent;
+  --blob-2: transparent;
+}
+
+[data-theme="brutalism"] body {
+  background: var(--bg-base);
+}
+
+[data-theme="brutalism"] body::before,
+[data-theme="brutalism"] body::after {
+  display: none;
+}
+
+[data-theme="brutalism"] .card {
+  border: 3px solid var(--border-default);
+}
+
+[data-theme="brutalism"] .btn {
+  border: 3px solid #000;
+  box-shadow: 4px 4px 0 #000;
+}
+
+[data-theme="brutalism"] .btn:active {
+  box-shadow: 2px 2px 0 #000;
+  transform: translate(2px, 2px);
+}
+
+[data-theme="brutalism"] .sidebar {
+  border-right: 3px solid #000;
+}
+
+[data-theme="brutalism"] .bottom-nav {
+  border-top: 3px solid #000;
+}
+
+[data-theme="brutalism"] .top-nav {
+  border-bottom: 3px solid #000;
+  background: #FFFFFF;
+  box-shadow: 0 4px 0 #000;
+}
+
+[data-theme="brutalism"] .weather-display {
+  border: 2px solid #000;
+  box-shadow: 2px 2px 0 #000;
+}
+
+[data-theme="brutalism"] .nav-title {
+  font-weight: 700;
+  color: #000;
+}
+
+[data-theme="brutalism"] .theme-btn {
+  border: 3px solid #000;
+  box-shadow: 3px 3px 0 #000;
+}

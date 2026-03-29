@@ -1,0 +1,132 @@
+/* ========================================
+   Theme: Cyberpunk HUD
+   Best for: Gaming, monitoring systems
+   ======================================== */
+
+[data-theme="cyberpunk"] {
+  /* Background Colors */
+  --bg-deep: #050508;
+  --bg-base: #0A0A0F;
+  --bg-elevated: #101018;
+  --bg-surface: rgba(0, 255, 136, 0.03);
+  --bg-surface-hover: rgba(0, 255, 136, 0.06);
+  --bg-glass: rgba(10, 10, 15, 0.9);
+
+  /* Foreground Colors */
+  --fg-primary: #E0E0E0;
+  --fg-secondary: #00FF88;
+  --fg-muted: #1C1C2E;
+
+  /* Accent Colors */
+  --accent-primary: #00FF88;
+  --accent-secondary: #FF00FF;
+  --accent-glow: rgba(0, 255, 136, 0.4);
+
+  /* Status Colors */
+  --success: #00FF88;
+  --success-glow: rgba(0, 255, 136, 0.4);
+  --warning: #FFFB96;
+  --danger: #FF006E;
+  --danger-glow: rgba(255, 0, 110, 0.4);
+
+  /* Borders */
+  --border-subtle: rgba(0, 255, 136, 0.2);
+  --border-default: rgba(0, 255, 136, 0.4);
+
+  /* Component Styles */
+  --card-bg: rgba(16, 16, 24, 0.8);
+  --card-border: var(--border-subtle);
+  --card-shadow: 0 0 20px rgba(0, 255, 136, 0.1), inset 0 0 30px rgba(0, 255, 136, 0.02);
+  --card-shadow-hover: 0 0 30px rgba(0, 255, 136, 0.2), inset 0 0 40px rgba(0, 255, 136, 0.05);
+  --card-radius: 0;
+  --card-blur: 10px;
+
+  --nav-bg: rgba(5, 5, 8, 0.95);
+  --nav-blur: 10px;
+
+  --switch-on: var(--accent-primary);
+  --switch-off: #2A2A3A;
+  --switch-glow: var(--success-glow);
+
+  --blob-1: #00FF88;
+  --blob-2: #FF00FF;
+}
+
+[data-theme="cyberpunk"] body {
+  background: linear-gradient(180deg, var(--bg-base) 0%, var(--bg-deep) 100%);
+}
+
+[data-theme="cyberpunk"] body::before {
+  background: var(--blob-1);
+  opacity: 0.1;
+}
+
+[data-theme="cyberpunk"] body::after {
+  background: var(--blob-2);
+  opacity: 0.08;
+}
+
+/* Scanline effect */
+[data-theme="cyberpunk"] body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 255, 136, 0.02) 2px,
+    rgba(0, 255, 136, 0.02) 4px
+  );
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.3;
+}
+
+[data-theme="cyberpunk"] .card {
+  position: relative;
+  border: 1px solid var(--border-subtle);
+}
+
+/* HUD corner brackets */
+[data-theme="cyberpunk"] .card::before,
+[data-theme="cyberpunk"] .card::after {
+  content: '';
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-color: var(--accent-primary);
+  border-style: solid;
+}
+
+[data-theme="cyberpunk"] .card::before {
+  top: -1px;
+  left: -1px;
+  border-width: 2px 0 0 2px;
+}
+
+[data-theme="cyberpunk"] .card::after {
+  bottom: -1px;
+  right: -1px;
+  border-width: 0 2px 2px 0;
+}
+
+[data-theme="cyberpunk"] .sidebar {
+  border-right: 1px solid var(--border-subtle);
+}
+
+[data-theme="cyberpunk"] .bottom-nav {
+  border-top: 1px solid var(--border-subtle);
+}
+
+[data-theme="cyberpunk"] .switch.on {
+  box-shadow: 0 0 15px var(--switch-glow);
+}
+
+[data-theme="cyberpunk"] .btn-primary {
+  box-shadow: 0 0 15px var(--accent-glow);
+}
+
+[data-theme="cyberpunk"] .tabs .tab.active {
+  box-shadow: 0 0 15px var(--accent-glow);
+}

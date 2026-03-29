@@ -1,0 +1,103 @@
+/* ========================================
+   Theme: Minimalism Swiss
+   Best for: Professional tools, enterprise
+   ======================================== */
+
+[data-theme="swiss"] {
+  /* Background Colors */
+  --bg-deep: #FFFFFF;
+  --bg-base: #FFFFFF;
+  --bg-elevated: #FFFFFF;
+  --bg-surface: #F5F5F5;
+  --bg-surface-hover: #EBEBEB;
+  --bg-glass: #FFFFFF;
+
+  /* Foreground Colors */
+  --fg-primary: #000000;
+  --fg-secondary: #333333;
+  --fg-muted: #666666;
+
+  /* Accent Colors */
+  --accent-primary: #E53935;
+  --accent-secondary: #C62828;
+  --accent-glow: rgba(229, 57, 53, 0.15);
+
+  /* Status Colors */
+  --success: #2E7D32;
+  --success-glow: none;
+  --warning: #F57C00;
+  --danger: #C62828;
+  --danger-glow: none;
+
+  /* Borders */
+  --border-subtle: #E0E0E0;
+  --border-default: #000000;
+
+  /* Component Styles */
+  --card-bg: #FFFFFF;
+  --card-border: #000000;
+  --card-shadow: none;
+  --card-shadow-hover: none;
+  --card-radius: 0;
+  --card-blur: 0;
+
+  --nav-bg: #FFFFFF;
+  --nav-blur: 0;
+
+  --switch-on: var(--accent-primary);
+  --switch-off: #CCCCCC;
+  --switch-glow: none;
+
+  --blob-1: transparent;
+  --blob-2: transparent;
+}
+
+[data-theme="swiss"] body {
+  background: var(--bg-base);
+  font-family: 'Inter', 'Helvetica Neue', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+[data-theme="swiss"] body::before,
+[data-theme="swiss"] body::after {
+  display: none;
+}
+
+[data-theme="swiss"] .card {
+  border: 1px solid #000000;
+}
+
+[data-theme="swiss"] .btn {
+  border: 1px solid #000;
+  border-radius: 0;
+}
+
+[data-theme="swiss"] .btn-primary {
+  background: #000;
+  border-color: #000;
+}
+
+[data-theme="swiss"] .btn-primary:hover {
+  background: var(--accent-primary);
+  border-color: var(--accent-primary);
+}
+
+[data-theme="swiss"] .sidebar {
+  border-right: 1px solid #000;
+}
+
+[data-theme="swiss"] .bottom-nav {
+  border-top: 1px solid #000;
+}
+
+[data-theme="swiss"] .top-nav {
+  border-bottom: 1px solid #000;
+}
+
+[data-theme="swiss"] .tabs .tab {
+  border-radius: 0;
+}
+
+[data-theme="swiss"] .tabs .tab.active {
+  background: #000;
+  border-color: #000;
+}

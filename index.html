@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="brutalism">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>Home Assistant 控制面板</title>
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/themes.css">
+  <link rel="stylesheet" href="css/components.css">
+  <!-- Default theme (loaded immediately to avoid flash) -->
+  <link rel="stylesheet" href="css/themes/brutalism.css" id="theme-brutalism">
+
+  <!-- Optional local private config (gitignored) -->
+  <script src="js/config.local.js"></script>
+  <!-- Public-safe config (must load first) -->
+  <script src="js/config.js"></script>
+</head>
+
+<body>
+  <!-- Loading Overlay -->
+  <div id="loadingOverlay" class="loading-overlay">
+    <div class="loading-spinner"></div>
+    <div id="loadingText" class="loading-text">正在连接...</div>
+  </div>
+
+  <!-- Sidebar (Desktop) -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo">HA</div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="sidebar-item active" data-page="home" onclick="Render.showPage('home')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+          <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z" />
+          <polyline points="9 22 9 12 15 12 15 22" />
+        </svg>
+        <span>首页</span>
+      </div>
+      <div class="sidebar-item" data-page="rooms" onclick="Render.showPage('rooms')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+          <path d="M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z" />
+        </svg>
+        <span>房间</span>
+      </div>
+      <div class="sidebar-item" data-page="devices" onclick="Render.showPage('devices')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+          <rect x="4" y="4" width="16" height="16" rx="2" />
+          <rect x="9" y="9" width="6" height="6" />
+        </svg>
+        <span>设备</span>
+      </div>
+      <div class="sidebar-item" data-page="status" onclick="Render.showPage('status')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+          <path d="M18 20V10M12 20V4M6 20v-6" />
+        </svg>
+        <span>状态</span>
+      </div>
+      <div class="sidebar-item" data-page="settings" onclick="Render.showPage('settings')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+          <circle cx="12" cy="12" r="3" />
+          <path
+            d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-2 2 2 2 0 01-2-2v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 01-2-2 2 2 0 012-2h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 010-2.83 2 2 0 012.83 0l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 012-2 2 2 0 012 2v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 0 2 2 0 010 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 012 2 2 2 0 01-2 2h-.09a1.65 1.65 0 00-1.51 1z" />
+        </svg>
+        <span>设置</span>
+      </div>
+    </nav>
+    <div class="sidebar-footer">
+      <div id="statusDot" class="status-dot"></div>
+    </div>
+  </aside>
+
+  <!-- Top Navigation -->
+  <header class="top-nav">
+    <div class="nav-left">
+      <div id="statusDotMobile" class="status-dot md:hidden"></div>
+      <span class="nav-title md:hidden">HA 控制面板</span>
+      <span class="nav-title hidden md:block">Home Assistant</span>
+    </div>
+
+    <div class="nav-center">
+      <div class="weather-display">
+        <span id="weatherTemp" class="weather-temp">--°C</span>
+        <span id="weatherStatus" class="weather-status">--</span>
+      </div>
+    </div>
+
+    <div class="nav-right">
+      <div id="themeSelector"></div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-content">
+
+    <!-- Home Page -->
+    <section id="page-home" class="page">
+      <!-- Sun Info -->
+      <div class="card info-card mb-6">
+        <div class="info-item">
+          <div class="info-label">日出</div>
+          <div class="info-value" id="sunrise">--:--</div>
+        </div>
+        <div class="info-item">
+          <div class="info-label" id="sunState">--</div>
+        </div>
+        <div class="info-item">
+          <div class="info-label">日落</div>
+          <div class="info-value" id="sunset">--:--</div>
+        </div>
+      </div>
+
+      <!-- Room Cards -->
+      <h2 class="mb-4">房间</h2>
+      <div id="roomCards" class="grid grid-2 mb-6"></div>
+
+      <!-- Quick Actions -->
+      <h2 class="mb-4">快捷操作</h2>
+      <div class="grid grid-3 mb-6">
+        <div class="card quick-action" onclick="quickAction('allLightsOff')">
+          <span class="quick-action-icon">💡</span>
+          <span class="quick-action-label">一键关灯</span>
+        </div>
+        <div class="card quick-action" onclick="quickAction('allClimateOff')">
+          <span class="quick-action-icon">❄️</span>
+          <span class="quick-action-label">关闭空调</span>
+        </div>
+        <div class="card quick-action" onclick="quickAction('startVacuum')">
+          <span class="quick-action-icon">🧹</span>
+          <span class="quick-action-label">启动扫地</span>
+        </div>
+      </div>
+
+      <!-- Heater -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">🔥 燃气热水器</div>
+            <div class="card-subtitle">温度: <span id="heaterTemp">--</span>°C</div>
+          </div>
+          <div class="flex items-center gap-4">
+            <span id="heaterStatus" class="text-muted">关闭</span>
+            <div id="heaterSwitch" class="switch" onclick="Services.toggleSwitch('switch.208907210068081_power')">
+              <div class="switch-knob"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Rooms Page -->
+    <section id="page-rooms" class="page hidden">
+      <div id="roomTabs" class="tabs"></div>
+      <div id="roomContent" class="grid grid-2"></div>
+    </section>
+
+    <!-- Devices Page -->
+    <section id="page-devices" class="page hidden">
+      <div id="deviceTabs" class="tabs">
+        <div class="tab device-tab active" data-tab="lights" onclick="Render.showDeviceTab('lights')">💡照明</div>
+        <div class="tab device-tab" data-tab="climates" onclick="Render.showDeviceTab('climates')">❄️空调</div>
+        <div class="tab device-tab" data-tab="heater" onclick="Render.showDeviceTab('heater')">🔥热水器</div>
+        <div class="tab device-tab" data-tab="vacuum" onclick="Render.showDeviceTab('vacuum')">🧹扫地机</div>
+        <div class="tab device-tab" data-tab="media" onclick="Render.showDeviceTab('media')">📺电视</div>
+      </div>
+      <div id="deviceContent" class="grid grid-2"></div>
+    </section>
+
+    <!-- Status Page -->
+    <section id="page-status" class="page hidden">
+      <h2 class="mb-4">传感器状态</h2>
+      <div id="sensorList"></div>
+    </section>
+
+    <!-- Settings Page -->
+    <section id="page-settings" class="page hidden">
+      <h2 class="mb-4">连接设置</h2>
+      <div class="card mb-6">
+        <div class="settings-group">
+          <div class="settings-item">
+            <span class="settings-label">状态</span>
+            <span id="statusText" class="settings-value text-danger">未连接</span>
+          </div>
+          <div class="settings-item">
+            <span class="settings-label">HA 地址</span>
+            <span id="settingsUrl" class="settings-value">--</span>
+          </div>
+          <div class="settings-item">
+            <span class="settings-label">设备数量</span>
+            <span id="deviceCount" class="settings-value">--</span>
+          </div>
+        </div>
+      </div>
+
+      <h2 class="mb-4">主题设置</h2>
+      <div class="card">
+        <div id="settingsThemeSelector"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Bottom Navigation (Mobile) -->
+  <nav class="bottom-nav">
+    <div class="nav-item active" data-page="home" onclick="Render.showPage('home')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+        <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z" />
+        <polyline points="9 22 9 12 15 12 15 22" />
+      </svg>
+      <span>首页</span>
+    </div>
+    <div class="nav-item" data-page="rooms" onclick="Render.showPage('rooms')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+        <path d="M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z" />
+      </svg>
+      <span>房间</span>
+    </div>
+    <div class="nav-item" data-page="devices" onclick="Render.showPage('devices')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+        <rect x="4" y="4" width="16" height="16" rx="2" />
+        <rect x="9" y="9" width="6" height="6" />
+      </svg>
+      <span>设备</span>
+    </div>
+    <div class="nav-item" data-page="status" onclick="Render.showPage('status')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+        <path d="M18 20V10M12 20V4M6 20v-6" />
+      </svg>
+      <span>状态</span>
+    </div>
+    <div class="nav-item" data-page="settings" onclick="Render.showPage('settings')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+        <circle cx="12" cy="12" r="3" />
+        <path
+          d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-2 2 2 2 0 01-2-2v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 01-2-2 2 2 0 012-2h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 010-2.83 2 2 0 012.83 0l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 012-2 2 2 0 012 2v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 0 2 2 0 010 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 012 2 2 2 0 01-2 2h-.09a1.65 1.65 0 00-1.51 1z" />
+      </svg>
+      <span>设置</span>
+    </div>
+  </nav>
+
+  <!-- Scripts -->
+  <script src="js/ws.js"></script>
+  <script src="js/themes.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/app.js"></script>
+</body>
+
+</html>
